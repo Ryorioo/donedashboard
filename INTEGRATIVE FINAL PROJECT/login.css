@@ -1,0 +1,283 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #0058FF;
+  --blue-dark: #0041cc;
+  --pink: #ecd1d1;
+  --bg: #f5f6fa;
+  --text-muted: #777171;
+  --border: #d1d5db;
+  --white: #ffffff;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* LAYOUT */
+.both-body {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* LEFT BODY */
+.left-body {
+  flex: 1;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--pink) 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.left-body::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  top: -100px;
+  right: -100px;
+}
+
+.left-body::after {
+  content: '';
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  bottom: -60px;
+  left: -60px;
+}
+
+.left-body-inside-container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+}
+
+.left-body-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+
+.left-body-header-txt {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 20px;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  line-height: 1.7;
+}
+
+/* ── LINE ── */
+.line {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 36px 0;
+}
+
+/* ── FOOTER ── */
+.left-body-footer {
+  display: flex;
+  gap: 40px;
+  font-size: 0.9rem;
+}
+
+.developed-by-header,
+.team-header {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.developed-by-name,
+.team-name1,
+.team-name2 {
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.team-name2 {
+  margin-top: 4px;
+}
+
+/* ── RIGHT PANEL ── */
+.right-body {
+  flex: 1;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 40px;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 460px;
+}
+
+.right-body-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: #111;
+  letter-spacing: -1px;
+}
+
+.right-body-txt {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ── FORM ── */
+.form {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #333;
+  letter-spacing: 0.3px;
+}
+
+.form-group input {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif;
+  color: #111;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+}
+
+.form-group input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(0, 88, 255, 0.1);
+}
+
+.form-group input::placeholder {
+  color: #bbb;
+}
+
+.form-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 13px;
+  background: var(--blue);
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+.form-btn:hover {
+  background: var(--blue-dark);
+  box-shadow: 0 4px 16px rgba(0, 88, 255, 0.3);
+}
+
+.form-btn:active {
+  transform: scale(0.98);
+}
+
+.register {
+  margin-top: 20px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.register a {
+  color: var(--blue);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.register a:hover {
+  text-decoration: underline;
+}
+
+/* ── RESPONSIVE ── */
+/* Tablet */
+@media (max-width: 768px) {
+  .both-body {
+    flex-direction: column-reverse; 
+    min-height: 100vh;            
+  }
+
+  .left-body {
+    padding: 50px 32px;
+    flex: 1;                      
+  }
+
+  .left-body-inside-container {
+    max-width: 100%;
+  }
+
+  .right-body {
+    flex: none;
+    padding: 50px 32px;
+    align-items: stretch;
+  }
+
+  .form-box {
+    max-width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .left-body {
+    padding: 40px 24px;
+    flex: 1;                     
+  }
+
+  .left-body-footer {
+    gap: 24px;
+  }
+
+  .right-body {
+    padding: 40px 24px;
+  }
+
+  .register {
+    text-align: left;
+  }
+}
